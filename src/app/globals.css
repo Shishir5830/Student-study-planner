@@ -8,6 +8,17 @@
   --animate-drift-a: drift-a 24s ease-in-out infinite alternate;
   --animate-drift-b: drift-b 32s ease-in-out infinite alternate;
   --animate-drift-c: drift-c 28s ease-in-out infinite alternate;
+  --animate-rotate-slow: rotate-slow 7s linear infinite;
+  --animate-breathe: breathe 2.4s ease-in-out infinite;
+
+  @keyframes rotate-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes breathe {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+  }
 
   @keyframes drift-a {
     from { transform: translate(0, 0) scale(1); }
