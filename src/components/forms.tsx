@@ -30,7 +30,7 @@ export function SubjectForm({ initial, onSubmit, busy }: {
 
   return (
     <form onSubmit={handle} noValidate className="space-y-4">
-      {formError && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">{formError}</p>}
+      {formError && <p className="rounded-lg bg-red-50 dark:bg-red-950 px-3 py-2 text-sm text-red-700 dark:text-red-300" role="alert">{formError}</p>}
       <div>
         <label htmlFor="subject-name" className={labelCls}>Subject name *</label>
         <input id="subject-name" className={inputCls} value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Mathematics" maxLength={81} autoFocus />
@@ -63,9 +63,9 @@ export function TaskForm({ subjects, initial, onSubmit, busy }: {
 
   if (subjects.length === 0) {
     return (
-      <div className="text-sm text-slate-600">
+      <div className="text-sm text-slate-600 dark:text-slate-300">
         <p>You need at least one subject before scheduling a study task.</p>
-        <Link href="/subjects" className="mt-3 inline-block font-semibold text-indigo-600 hover:text-indigo-800">Add a subject first →</Link>
+        <Link href="/subjects" className="mt-3 inline-block font-semibold text-indigo-600 hover:text-indigo-800 dark:text-indigo-200">Add a subject first →</Link>
       </div>
     );
   }
@@ -90,7 +90,7 @@ export function TaskForm({ subjects, initial, onSubmit, busy }: {
 
   return (
     <form onSubmit={handle} noValidate className="space-y-4">
-      {formError && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">{formError}</p>}
+      {formError && <p className="rounded-lg bg-red-50 dark:bg-red-950 px-3 py-2 text-sm text-red-700 dark:text-red-300" role="alert">{formError}</p>}
       <div>
         <label htmlFor="task-subject" className={labelCls}>Subject *</label>
         <select id="task-subject" className={inputCls} value={subjectId} onChange={(e) => setSubjectId(e.target.value)}>

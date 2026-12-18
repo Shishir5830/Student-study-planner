@@ -33,8 +33,8 @@ export default function SubjectsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Subjects</h1>
-          <p className="mt-0.5 text-sm text-slate-500">{subjects.length} {subjects.length === 1 ? "subject" : "subjects"} you&apos;re studying.</p>
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Subjects</h1>
+          <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">{subjects.length} {subjects.length === 1 ? "subject" : "subjects"} you&apos;re studying.</p>
         </div>
         <button onClick={() => setAdding(true)} className={btnPrimary}><Plus className="h-4 w-4" /> Add subject</button>
       </div>
@@ -51,17 +51,17 @@ export default function SubjectsPage() {
       ) : (
         <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {subjects.map((s) => (
-            <li key={s.id} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <li key={s.id} className="flex flex-col rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm">
               <div className="flex items-start justify-between gap-2">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600"><BookOpen className="h-5 w-5" /></span>
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600"><BookOpen className="h-5 w-5" /></span>
                 <div className="flex gap-0.5">
                   <button onClick={() => setEditing(s)} className={btnGhost} aria-label={`Edit ${s.name}`}><Pencil className="h-4 w-4" /></button>
-                  <button onClick={() => setDeleting(s)} className={cx(btnGhost, "hover:bg-red-50 hover:text-red-600")} aria-label={`Delete ${s.name}`}><Trash2 className="h-4 w-4" /></button>
+                  <button onClick={() => setDeleting(s)} className={cx(btnGhost, "hover:bg-red-50 dark:hover:bg-red-950 hover:text-red-600")} aria-label={`Delete ${s.name}`}><Trash2 className="h-4 w-4" /></button>
                 </div>
               </div>
-              <h2 className="mt-3 font-semibold text-slate-900">{s.name}</h2>
-              <p className="mt-1 flex-1 text-sm leading-relaxed text-slate-500">{s.description || "No description yet."}</p>
-              <p className="mt-4 border-t border-slate-100 pt-3 text-xs text-slate-500">
+              <h2 className="mt-3 font-semibold text-slate-900 dark:text-white">{s.name}</h2>
+              <p className="mt-1 flex-1 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{s.description || "No description yet."}</p>
+              <p className="mt-4 border-t border-slate-100 dark:border-slate-800 pt-3 text-xs text-slate-500 dark:text-slate-400">
                 {taskCount(s.id)} task{taskCount(s.id) === 1 ? "" : "s"} · {doneCount(s.id)} completed
               </p>
             </li>

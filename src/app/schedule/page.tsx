@@ -67,16 +67,16 @@ export default function SchedulePage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Study Schedule</h1>
-          <p className="mt-0.5 text-sm text-slate-500">{tasks.length} task{tasks.length === 1 ? "" : "s"} · {completedCount} completed</p>
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Study Schedule</h1>
+          <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">{tasks.length} task{tasks.length === 1 ? "" : "s"} · {completedCount} completed</p>
         </div>
         <button onClick={() => setAdding(true)} className={btnPrimary}><Plus className="h-4 w-4" /> Add study task</button>
       </div>
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="text-sm font-medium text-slate-700">Overall progress</p>
-          <p className="text-sm font-semibold text-slate-900">{progress}%</p>
+          <p className="text-sm font-medium text-slate-700 dark:text-slate-200">Overall progress</p>
+          <p className="text-sm font-semibold text-slate-900 dark:text-white">{progress}%</p>
         </div>
         <ProgressBar value={progress} className="mt-2.5" />
       </div>
@@ -84,10 +84,10 @@ export default function SchedulePage() {
       {error && <ErrorBanner message={error} onRetry={reload} />}
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex gap-1 rounded-lg border border-slate-200 bg-white p-1" role="tablist" aria-label="Filter tasks">
+        <div className="flex gap-1 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-1" role="tablist" aria-label="Filter tasks">
           {filters.map((f) => (
             <button key={f.id} role="tab" aria-selected={filter === f.id} onClick={() => setFilter(f.id)}
-              className={cx("flex-1 rounded-md px-3 py-1.5 text-sm font-medium sm:flex-none", filter === f.id ? "bg-indigo-600 text-white" : "text-slate-600 hover:bg-slate-50")}>
+              className={cx("flex-1 rounded-md px-3 py-1.5 text-sm font-medium sm:flex-none", filter === f.id ? "bg-indigo-600 text-white" : "text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800")}>
               {f.label}
             </button>
           ))}
@@ -111,9 +111,9 @@ export default function SchedulePage() {
         <div className="space-y-6">
           {groups.map(([date, dayTasks]) => (
             <section key={date} aria-label={dateLabel(date)}>
-              <h2 className="mb-2 text-sm font-semibold text-slate-700">{dateLabel(date)} <span className="font-normal text-slate-400">· {dayTasks.length} task{dayTasks.length === 1 ? "" : "s"}</span></h2>
-              <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-                <ul className="divide-y divide-slate-100">
+              <h2 className="mb-2 text-sm font-semibold text-slate-700 dark:text-slate-200">{dateLabel(date)} <span className="font-normal text-slate-400">· {dayTasks.length} task{dayTasks.length === 1 ? "" : "s"}</span></h2>
+              <div className="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+                <ul className="divide-y divide-slate-100 dark:divide-slate-800">
                   {dayTasks.map((t) => (
                     <TaskRow key={t.id} task={t} subject={subjectById(t.subject_id)} toggling={togglingId === t.id}
                       onToggle={handleToggle} onEdit={setEditing} onDelete={setDeleting} />
