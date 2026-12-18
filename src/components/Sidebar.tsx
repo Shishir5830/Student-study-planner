@@ -3,7 +3,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BookOpen, CalendarDays, GraduationCap, LayoutDashboard } from "lucide-react";
 import { cx } from "@/lib/utils";
-import { isSupabaseConfigured } from "@/lib/supabase";
 
 const links = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard },
@@ -37,7 +36,7 @@ export default function Sidebar() {
           ))}
         </nav>
         <p className="m-4 rounded-lg bg-slate-50 px-3 py-2.5 text-xs leading-relaxed text-slate-500">
-          {isSupabaseConfigured ? "Connected to Supabase" : "Demo mode — using browser storage. Add Supabase keys in .env.local to sync to the cloud."}
+          {"Your data is saved in this browser automatically — no account or database needed."}
         </p>
       </aside>
 

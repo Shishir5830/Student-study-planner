@@ -1,11 +1,10 @@
-import { supabase, isSupabaseConfigured } from "./supabase";
 import type { StudyTask, Subject, SubjectInput, TaskInput } from "./types";
 import { offsetDate, uid } from "./utils";
 
 /**
- * Data layer.
- * - Supabase configured (NEXT_PUBLIC_SUPABASE_*) → real Supabase CRUD.
- * - Otherwise → localStorage demo mode with seed data, so the app works instantly.
+ * Data layer — browser localStorage with seed data.
+ * No database needed: all CRUD works locally and persists in the browser.
+ * Keeping the same async API makes it easy to swap in a real backend later.
  */
 const KEY = "student-study-planner-v1";
 
@@ -41,27 +40,11 @@ function saveLocal(data: LocalData) {
   localStorage.setItem(KEY, JSON.stringify(data));
 }
 
-function check(error: { message: string } | null) {
-  if (error) throw new Error(error.message);
-}
-
 export async function fetchAll(): Promise<{ subjects: Subject[]; tasks: StudyTask[] }> {
-  if (isSupabaseConfigured && supabase) {
-    const [s, t] = await Promise.all([
-      supabase.from("subjects").select("*").order("created_at", { ascending: true }),
-      supabase.from("study_tasks").select("*").order("date", { ascending: true }).order("start_time", { ascending: true }),
-    ]);
-    check(s.error); check(t.error);
-    return { subjects: (s.data ?? []) as Subject[], tasks: (t.data ?? []) as StudyTask[] };
-  }
   return loadLocal();
 }
 
 export async function createSubject(input: SubjectInput): Promise<Subject> {
-  if (isSupabaseConfigured && supabase) {
-    const { data, error } = await supabase.from("subjects").insert(input).select().single();
-    check(error); return data as Subject;
-  }
   const data = loadLocal();
   const subject: Subject = { ...input, id: uid(), created_at: new Date().toISOString() };
   saveLocal({ ...data, subjects: [...data.subjects, subject] });
@@ -69,10 +52,6 @@ export async function createSubject(input: SubjectInput): Promise<Subject> {
 }
 
 export async function updateSubject(id: string, input: SubjectInput): Promise<Subject> {
-  if (isSupabaseConfigured && supabase) {
-    const { data, error } = await supabase.from("subjects").update(input).eq("id", id).select().single();
-    check(error); return data as Subject;
-  }
   const data = loadLocal();
   const subjects = data.subjects.map((s) => (s.id === id ? { ...s, ...input } : s));
   saveLocal({ ...data, subjects });
@@ -80,10 +59,6 @@ export async function updateSubject(id: string, input: SubjectInput): Promise<Su
 }
 
 export async function deleteSubject(id: string): Promise<void> {
-  if (isSupabaseConfigured && supabase) {
-    const { error } = await supabase.from("subjects").delete().eq("id", id);
-    check(error); return;
-  }
   const data = loadLocal();
   saveLocal({
     subjects: data.subjects.filter((s) => s.id !== id),
@@ -92,10 +67,6 @@ export async function deleteSubject(id: string): Promise<void> {
 }
 
 export async function createTask(input: TaskInput): Promise<StudyTask> {
-  if (isSupabaseConfigured && supabase) {
-    const { data, error } = await supabase.from("study_tasks").insert(input).select().single();
-    check(error); return data as StudyTask;
-  }
   const data = loadLocal();
   const task: StudyTask = { ...input, id: uid(), completed: false, created_at: new Date().toISOString() };
   saveLocal({ ...data, tasks: [...data.tasks, task] });
@@ -103,10 +74,6 @@ export async function createTask(input: TaskInput): Promise<StudyTask> {
 }
 
 export async function updateTask(id: string, input: TaskInput): Promise<StudyTask> {
-  if (isSupabaseConfigured && supabase) {
-    const { data, error } = await supabase.from("study_tasks").update(input).eq("id", id).select().single();
-    check(error); return data as StudyTask;
-  }
   const data = loadLocal();
   const tasks = data.tasks.map((t) => (t.id === id ? { ...t, ...input } : t));
   saveLocal({ ...data, tasks });
@@ -114,19 +81,11 @@ export async function updateTask(id: string, input: TaskInput): Promise<StudyTas
 }
 
 export async function setTaskCompleted(id: string, completed: boolean): Promise<void> {
-  if (isSupabaseConfigured && supabase) {
-    const { error } = await supabase.from("study_tasks").update({ completed }).eq("id", id);
-    check(error); return;
-  }
   const data = loadLocal();
   saveLocal({ ...data, tasks: data.tasks.map((t) => (t.id === id ? { ...t, completed } : t)) });
 }
 
 export async function deleteTask(id: string): Promise<void> {
-  if (isSupabaseConfigured && supabase) {
-    const { error } = await supabase.from("study_tasks").delete().eq("id", id);
-    check(error); return;
-  }
   const data = loadLocal();
   saveLocal({ ...data, tasks: data.tasks.filter((t) => t.id !== id) });
 }
