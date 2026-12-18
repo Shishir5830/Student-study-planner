@@ -15,7 +15,6 @@ export default function CustomCursor() {
   const dotRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
   const glowRef = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(false);
   const [hovering, setHovering] = useState(false);
   const [pressed, setPressed] = useState(false);
   const [visible, setVisible] = useState(false);
@@ -24,14 +23,14 @@ export default function CustomCursor() {
     if (!window.matchMedia("(pointer: fine)").matches) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const root = document.documentElement;
-    root.classList.add("has-custom-cursor");
-    setActive(true);
-
     const dot = dotRef.current;
     const ring = ringRef.current;
     const glow = glowRef.current;
     if (!dot || !ring || !glow) return;
+
+    // Hide the native cursor only after the custom one is known to work.
+    const root = document.documentElement;
+    root.classList.add("has-custom-cursor");
 
     let mx = -100, my = -100;
     let r1x = -100, r1y = -100; // fast trailing ring
@@ -78,8 +77,6 @@ export default function CustomCursor() {
       document.removeEventListener("mouseleave", onLeave);
     };
   }, []);
-
-  if (!active) return null;
 
   const fade = visible ? "opacity-100" : "opacity-0";
 
